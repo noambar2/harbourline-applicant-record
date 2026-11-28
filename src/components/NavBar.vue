@@ -1,15 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import AppIcon from './AppIcon.vue'
-import { searchPeople } from '@/data/people'
-
-const navQuery = ref('')
-
-// The mockup has a single full record, so a match simply brings that record back to the top.
-function onSearch() {
-  if (searchPeople(navQuery.value)[0]) window.scrollTo({ top: 0 })
-  navQuery.value = ''
-}
 
 function print() {
   window.print()
@@ -28,10 +18,6 @@ function print() {
     </RouterLink>
     <span class="product">Applicant record</span>
     <div class="actions">
-      <form class="search nav-search" @submit.prevent="onSearch">
-        <AppIcon name="search" :size="18" />
-        <input v-model="navQuery" type="text" placeholder="Search by ID or name" />
-      </form>
       <button class="btn btn-soft print" @click="print">
         <AppIcon name="print" :size="16" />
         Print
@@ -80,9 +66,6 @@ function print() {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.nav-search {
-  width: 240px;
 }
 .print {
   height: 32px;
