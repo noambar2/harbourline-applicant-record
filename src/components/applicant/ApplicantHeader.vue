@@ -6,10 +6,12 @@ import { isFavorite, toggleFavorite } from '@/stores/people'
 const fav = computed(() => isFavorite(applicant.idNumber))
 
 const s = applicant.summary
+// `dark`: the admissions interview page — a dark teal band with white text.
+defineProps<{ dark?: boolean }>()
 </script>
 
 <template>
-  <section class="header">
+  <section class="header" :class="{ dark }">
     <div class="identity">
       <div class="name-row">
         <h1>{{ applicant.fullName }}</h1>
@@ -149,5 +151,69 @@ dd small {
   font-size: 12px;
   font-weight: 400;
   margin-inline-start: 6px;
+}
+.header.dark {
+  background: #2f565c;
+  color: #fff;
+}
+.dark .sep,
+.dark .stats > div + div {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.dark .sep {
+  background: rgba(255, 255, 255, 0.3);
+}
+.dark .fav {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.dark .fav:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+/* The admissions interview page: each figure in a glass card (a soft white tint, no border), its text from
+   the right, the cards set apart by space instead of lines; and the band wraps on narrow screens —
+   the figures move under the name, and wrap among themselves. */
+.header.dark {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  height: auto;
+  min-height: 86px;
+  padding: 12px 30px;
+}
+.dark .stats {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dark .stats > div {
+  min-width: 96px;
+  padding: 7px 14px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  text-align: start;
+  white-space: nowrap;
+}
+.dark .stats > div + div {
+  border: 0;
+}
+.dark dt {
+  margin-bottom: 2px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+.dark dd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 17px;
+}
+/* The status reason's code: the same size as the reason, not bold, at the card's far end. */
+.dark dd small {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  opacity: 0.8;
 }
 </style>

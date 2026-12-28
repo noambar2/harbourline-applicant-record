@@ -1,5 +1,14 @@
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
 import AppIcon from './AppIcon.vue'
+import MockupSettings from './MockupSettings.vue'
+
+const route = useRoute()
+
+const links: { to: string; label: string }[] = [
+  { to: '/', label: 'Applicant record' },
+  { to: '/interview', label: 'Admissions interview' },
+]
 
 function print() {
   window.print()
@@ -8,9 +17,14 @@ function print() {
 
 <template>
   <header class="navbar">
-    <span class="title">Applicant record</span>
+    <nav class="links">
+      <RouterLink v-for="link in links" :key="link.to" :to="link.to" class="link" :class="{ active: route.path === link.to }">
+        {{ link.label }}
+      </RouterLink>
+    </nav>
     <div class="actions">
-      <button class="btn btn-soft print" @click="print">
+      <MockupSettings />
+      <button v-if="route.path === '/'" class="btn btn-soft print" @click="print">
         <AppIcon name="print" :size="16" />
         Print
       </button>
@@ -30,13 +44,28 @@ function print() {
   padding: 0 20px;
   background: var(--c-surface);
 }
-.title {
+.links {
+  display: flex;
+  gap: 8px;
+}
+.link {
   display: inline-flex;
   align-items: center;
   height: 28px;
-  font-size: 15px;
-  font-weight: 600;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--c-primary-dark);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.link:hover {
+  background: #f5f8fb;
+}
+.link.active {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
 }
 .actions {
   margin-inline-start: auto;

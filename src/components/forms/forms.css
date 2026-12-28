@@ -1,0 +1,225 @@
+/* Shared, non-scoped form and list styles of the admissions interview page: fields, tables and the
+   summary rows of today's intake rule. Every class is prefixed `dv-` (or `sum-`) so it can't
+   collide with the applicant page. */
+
+:root {
+  /* The width and side padding of the intake rule's window. */
+  --dv-max: 1640px;
+  --dv-pad: 40px;
+}
+.dv-page {
+  max-width: var(--dv-max);
+  margin: 0 auto;
+  padding: 30px var(--dv-pad) 40px;
+}
+.dv-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.dv-title {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.48px;
+  color: var(--c-primary-dark);
+}
+.dv-meta {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-text);
+}
+.dv-meta span + span {
+  border-inline-start: 1px solid var(--c-border);
+  margin-inline-start: 20px;
+  padding-inline-start: 20px;
+}
+.dv-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px;
+}
+/* Section heading: bold title + grey hint */
+.dv-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.dv-section-head h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-text);
+}
+.dv-section-head small {
+  font-size: 14px;
+  color: var(--c-muted);
+}
+/* Form fields */
+.dv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+/* Compact fields: 36px boxes, 14px text, 13px labels. */
+.dv-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #6d6e8d;
+  white-space: nowrap;
+}
+.dv-label .req::after {
+  content: ' *';
+}
+.dv-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid #e2e8f8;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #171c23;
+  outline: none;
+  transition: border-color 0.12s;
+}
+.dv-input::placeholder {
+  color: #a3a8bb;
+}
+.dv-input:focus,
+.dv-input:focus-within {
+  border-color: var(--c-primary);
+}
+.dv-input[readonly],
+.dv-input.readonly {
+  background: #f3f4f7;
+  border-color: #e2e8f8;
+  cursor: default;
+}
+.dv-input.invalid {
+  border-color: var(--c-danger);
+}
+.dv-link {
+  font-size: 12px;
+  color: var(--c-primary);
+  text-decoration: underline;
+}
+/* Simple table used in summary sections */
+.dv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.dv-table th {
+  height: 38px;
+  padding: 0 12px;
+  font-weight: 400;
+  color: var(--c-muted);
+  text-align: start;
+  border-bottom: 1px solid var(--c-divider);
+}
+.dv-table td {
+  padding: 12px;
+  text-align: start;
+  border-bottom: 1px solid var(--c-divider);
+  vertical-align: middle;
+}
+.dv-table tr:last-child td {
+  border-bottom: 0;
+}
+/* Placement-target tables (summary, view mode, editor): the same fixed columns everywhere, so
+   tables of different targets line up and a long note wraps instead of squeezing the others. */
+.dv-table.subs-table {
+  table-layout: fixed;
+  font-size: 15px;
+}
+.dv-table.subs-table td {
+  overflow-wrap: anywhere;
+}
+.dv-table .muted {
+  color: var(--c-muted);
+  margin-inline-start: 6px;
+}
+/* Modal shell (matches AddAppointmentModal) */
+.dv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 25, 56, 0.35);
+  backdrop-filter: blur(3px);
+}
+/* Summary rows (baskets and their main targets) share one grid, so names, the number columns and
+   the chevron line up on the same guides at every level. (The first column, once a level label,
+   is now empty: the level is named once, above the rows.) */
+.sum-grid {
+  display: grid;
+  grid-template-columns: 0 minmax(0, 1fr) 140px 124px 124px 76px 140px var(--chev-w, 32px);
+  align-items: center;
+  padding: 12px 18px;
+}
+/* The count of what's inside (a basket's targets, a target's placement targets), as a quiet tag
+   beside the name; a warning when there are none. */
+.count-tag {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: #e3ebff;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-primary);
+  white-space: nowrap;
+}
+.count-tag.warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #fdecec;
+  color: var(--c-danger);
+}
+/* The chevron always takes the last column, whatever cells come before it. */
+.sum-grid > .sum-chev {
+  grid-column: -2;
+}
+.sum-stat {
+  min-width: 0;
+  padding: 0 12px;
+  border-inline-start: 1px solid var(--c-divider);
+}
+.sum-stat dt {
+  font-size: 13px;
+  color: var(--c-muted);
+  white-space: nowrap;
+}
+.sum-stat dd {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+.sum-chev {
+  justify-self: end;
+  color: var(--c-muted-2);
+}
+/* Anything under a row (the placement-targets table) spans from the name column to the chevron. */
+.sum-span {
+  grid-column: 2 / -1;
+}
+
+.sum-stat dd .code {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--c-muted);
+  margin-inline-start: 4px;
+}
